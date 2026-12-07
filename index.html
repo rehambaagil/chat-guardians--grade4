@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حارسات الدردشة</title>
+<style>
+:root{--cy:#5cf0ff;--yl:#ffd93d;--gr:#2fbf71;--or:#ff7a59}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;color:#eaf2ff;background:radial-gradient(ellipse at 50% 0,#3a2a9c,#14205e 55%,#08102e)}
+body{display:flex;flex-direction:column;align-items:center;height:100dvh}
+header{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 22px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(20px,3vw,32px);color:var(--cy);text-shadow:0 0 14px #1fb6ff}
+.pill{background:#10205f;border:2px solid #3b5bb5;border-radius:40px;padding:6px 18px;font-size:clamp(15px,2.2vw,22px)}
+.pill b{color:var(--yl);font-size:1.25em}
+.bar{width:min(90%,700px);height:12px;border-radius:8px;background:#10205f;overflow:hidden;border:2px solid #3b5bb5}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),#7cff9b);transition:width .5s}
+main{flex:1;width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:6px 16px;min-height:0}
+.room{display:flex;align-items:center;gap:16px;width:100%;justify-content:center}
+.av{font-size:clamp(46px,8vw,86px);filter:drop-shadow(0 8px 10px #0008);animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.lab{font-size:clamp(14px,2vw,20px);color:#a9c1ee;text-align:center}
+#msg{position:relative;touch-action:none;cursor:grab;background:#fff;color:#1b1464;border-radius:28px;padding:clamp(14px,2.5vw,26px) clamp(18px,3vw,34px);font-size:clamp(20px,3.3vw,34px);line-height:1.6;font-weight:700;max-width:min(680px,72vw);box-shadow:0 14px 0 #0006,0 0 30px #5cf0ff70;transition:transform .35s,opacity .35s;z-index:5}
+#msg:after{content:"";position:absolute;right:-14px;top:30px;border:14px solid transparent;border-left-color:#fff;border-right:0}
+#msg.drag{transition:none;cursor:grabbing;box-shadow:0 30px 24px #0008,0 0 40px #5cf0ff;z-index:30}
+#msg.gone{transform:scale(.3);opacity:0}
+#msg.shake{animation:shk .45s}
+@keyframes shk{25%{margin-right:14px}75%{margin-right:-14px}}
+.hint{font-size:clamp(14px,2vw,19px);color:#a9c1ee}
+.bins{display:flex;gap:clamp(12px,3vw,40px);width:100%;justify-content:center}
+.bin{flex:1;max-width:430px;min-height:clamp(110px,22vh,170px);border-radius:28px;border:4px dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;transition:.2s}
+.bin big{font-size:clamp(34px,6vw,60px)}
+.bin b{font-size:clamp(20px,3.2vw,32px)}
+.bin small{font-size:clamp(13px,1.9vw,18px);opacity:.85}
+#ok{border-color:#5dffa0;background:#2fbf7122}#fix{border-color:#ff9d7a;background:#ff7a5922}
+.bin.near{transform:scale(1.06);background:#ffffff33;box-shadow:0 0 30px currentColor}
+.bin.pop{animation:pp .6s}
+@keyframes pp{50%{transform:scale(1.12);background:#ffffff40}}
+#fb{min-height:64px;max-width:900px;text-align:center;font-size:clamp(17px,2.8vw,28px);line-height:1.6;font-weight:600;background:#10205fcc;border:2px solid var(--cy);border-radius:22px;padding:10px 22px;visibility:hidden}
+#fb.on{visibility:visible}
+footer{padding:6px;font-size:clamp(12px,1.7vw,17px);color:#9fb8ee}
+.btn{font:inherit;font-size:clamp(20px,3vw,26px);font-weight:bold;color:#06122e;background:linear-gradient(#8ff5ff,#2ec7ff);border:0;border-radius:40px;padding:12px 38px;cursor:pointer;box-shadow:0 8px 0 #1478a8,0 0 24px #5cf0ff90}
+.btn:active{transform:translateY(5px);box-shadow:0 3px 0 #1478a8}
+.ov{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px;background:radial-gradient(ellipse at 50% 30%,#4a35c8,#08102e 75%)}
+.ov.hide{display:none}
+.ov h2{margin:0;font-size:clamp(28px,6vw,60px);color:var(--cy);text-shadow:0 0 20px #1fb6ff}
+.ov .bub{background:#fff;color:#1b1464;border-radius:24px;padding:14px 26px;font-size:clamp(18px,3vw,28px);font-weight:700;max-width:780px;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px}
+.chips span{background:#10205f;border:2px solid var(--cy);border-radius:26px;padding:6px 16px;font-size:clamp(14px,2.1vw,21px)}
+.big{font-size:clamp(60px,12vw,120px)}
+.sc{font-size:clamp(24px,4vw,40px);color:var(--yl);font-weight:800}
+.cf{position:fixed;top:-24px;width:10px;height:16px;z-index:200;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>💬 حارسات الدردشة</h1>
+  <div class="pill">الرسالة <b id="n">1</b> / 10</div>
+  <div class="pill">⭐ <b id="sc">0</b></div>
+</header>
+<div class="bar"><i id="pg"></i></div>
+<main>
+  <div class="lab">وصلتكِ رسالة في غرفة الدردشة، اسحبيها إلى الصندوق المناسب 👇</div>
+  <div class="room"><div class="av">👧</div><div id="msg"></div></div>
+  <div class="bins">
+    <div class="bin" id="ok" data-v="1"><big>✅</big><b>رسالة مناسبة</b><small>محترمة وواضحة</small></div>
+    <div class="bin" id="fix" data-v="0"><big>✏️</big><b>تحتاج تعديل</b><small>غير مناسبة للدردشة</small></div>
+  </div>
+  <div id="fb"></div>
+</main>
+<footer>المعلمة: ريهام باعقيل &nbsp;|&nbsp; قسم الحاسب الآلي</footer>
+
+<div class="ov" id="start">
+  <div class="big">💬</div>
+  <h2>حارسات الدردشة</h2>
+  <div class="bub">ستصلكِ رسائل في غرفة الدردشة. اسحبي كل رسالة إلى صندوق <span style="color:#1a9e5a">«رسالة مناسبة»</span> أو <span style="color:#e0533a">«تحتاج تعديل»</span>.</div>
+  <button class="btn" id="go">ابدئي اللعب 🚀</button>
+  <div class="hint">المعلمة: ريهام باعقيل | قسم الحاسب الآلي</div>
+</div>
+<div class="ov hide" id="end">
+  <div class="big">🏆</div>
+  <h2>أحسنتِ يا حارسة الدردشة!</h2>
+  <div class="sc" id="fs"></div>
+  <div style="font-size:clamp(18px,3vw,28px)">درس اليوم: <b style="color:var(--yl)">أخلاقيات استخدام برامج التواصل وغرف الدردشة</b></div>
+  <div class="chips"><span>✂️ رسائل مختصرة</span><span>🤝 احترمي الآخرين</span><span>🚫 لا تجادلي ولا تلومي</span><span>💬 رأيك بوضوح وبلا عبارات سيئة</span><span>🌍 حذر مع السخرية والعامية</span><span>🙋‍♀️ ساعدي أصدقاءك</span><span>👋 ودّعي قبل المغادرة</span></div>
+  <button class="btn" id="again" style="font-size:20px;padding:8px 28px">إعادة اللعب ↻</button>
+  <div class="hint">المعلمة: ريهام باعقيل | قسم الحاسب الآلي</div>
+</div>
+
+<script>
+const M=[
+{t:'مرحبًا يا صديقتي! كيف حالك اليوم؟ 😊',ok:1,r:'احترمي الآخرين وتواصلي بإيجابية.'},
+{t:'أعجبني رسمك كثيرًا، أحسنتِ! 🎨',ok:1,r:'احترمي الآخرين وتواصلي بإيجابية.'},
+{t:'رأيي أن اللون الأزرق أجمل، لأنه هادئ.',ok:1,r:'قدّمي رأيك بوضوح.'},
+{t:'هل تحتاجين مساعدة في الواجب؟ أستطيع مساعدتك.',ok:1,r:'قدّمي المساعدة لأصدقائك إذا احتاجوا لها.'},
+{t:'شكرًا لكم، سأغادر الآن. مع السلامة! 👋',ok:1,r:'ودّعي أصدقاءك عند الانتهاء من الحديث معهم، وتأكدي من مغادرتهم.'},
+{t:'أنتِ دائمًا مخطئة وكلامك كله غلط!',ok:0,r:'لا تجادلي ولا تلومي أي شخص.'},
+{t:'أريد أن أخبرك بكل ما حدث اليوم: استيقظت ثم ذهبت إلى المدرسة ثم عدت وأكلت الغداء ثم لعبت ثم شاهدت التلفاز ثم ...',ok:0,r:'يجب أن تكون رسائلك مختصرة.'},
+{t:'يا سلام! ما أذكاكِ فعلًا 🙄',ok:0,r:'كوني حذرة عند استخدام السخرية، فثقافات من تتواصلين معهم تختلف عن ثقافتك.'},
+{t:'وشّ هالسوالف يا ربع؟ طفّشتونا!',ok:0,r:'كوني حذرة عند استخدام اللغة العامية، فأنتِ تتواصلين مع أشخاص من جميع أنحاء العالم.'},
+{t:'أنتِ غبية! لا أريد التحدث معك!',ok:0,r:'لا تستخدمي عبارات سيئة عند تقديم رأيك.'}
+];
+const $=s=>document.querySelector(s),msg=$('#msg'),fb=$('#fb');
+let Q,i,score,tries,lock,A;
+const ac=()=>{try{A=A||new(window.AudioContext||window.webkitAudioContext)();A.resume&&A.resume()}catch(e){}};
+function tone(f,t=0,d=.15,ty='sine',v=.14){if(!A)return;const o=A.createOscillator(),g=A.createGain(),s=A.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(A.destination);o.start(s);o.stop(s+d+.02)}
+const sOK=()=>[523,659,784,1047].forEach((f,k)=>tone(f,k*.08,.2,'triangle'));
+const sBad=()=>{tone(190,0,.16,'sawtooth',.08);tone(140,.11,.2,'sawtooth',.08)};
+const sWin=()=>[523,659,784,1047,784,1047,1319,1568].forEach((f,k)=>tone(f,k*.12,.26,'triangle'));
+function confetti(n=100){const c=['#5cf0ff','#ff5c8a','#ffd93d','#7cff9b','#c9a7ff'];for(let k=0;k<n;k++){const e=document.createElement('div');e.className='cf';Object.assign(e.style,{left:Math.random()*100+'vw',background:c[k%5],animationDuration:2.5+Math.random()*2.5+'s',animationDelay:Math.random()*1.2+'s'});document.body.appendChild(e);setTimeout(()=>e.remove(),7000)}}
+function start(){Q=[...M].sort(()=>Math.random()-.5);i=0;score=0;$('#sc').textContent=0;show()}
+function show(){const m=Q[i];msg.textContent=m.t;msg.className='';msg.style.transform='';fb.className='';tries=0;lock=false;$('#n').textContent=i+1;$('#pg').style.width=i*10+'%'}
+let st=null;
+msg.onpointerdown=e=>{if(lock)return;ac();msg.setPointerCapture(e.pointerId);st={x:e.clientX,y:e.clientY};msg.classList.add('drag');tone(660,0,.06);e.preventDefault()};
+msg.onpointermove=e=>{if(!st)return;msg.style.transform=`translate(${e.clientX-st.x}px,${e.clientY-st.y}px) rotate(-2deg)`;const b=binAt();document.querySelectorAll('.bin').forEach(x=>x.classList.toggle('near',x===b))};
+function binAt(){const r=msg.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;return[...document.querySelectorAll('.bin')].find(b=>{const q=b.getBoundingClientRect();return cx>q.left-20&&cx<q.right+20&&cy>q.top-20&&cy<q.bottom+20})}
+msg.onpointerup=msg.onpointercancel=()=>{if(!st)return;const b=binAt();st=null;msg.classList.remove('drag');document.querySelectorAll('.bin').forEach(x=>x.classList.remove('near'));msg.style.transform='';if(b)judge(b)};
+function judge(b){
+  const m=Q[i];
+  if(+b.dataset.v===m.ok){
+    lock=true;sOK();b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),650);
+    if(!tries){score++;$('#sc').textContent=score}
+    msg.classList.add('gone');fb.innerHTML='✅ أحسنتِ! '+m.r;fb.className='on';
+    setTimeout(()=>{i++;i<Q.length?show():end()},3000);
+  }else{
+    tries++;sBad();msg.classList.add('shake');setTimeout(()=>msg.classList.remove('shake'),500);
+    fb.innerHTML='🤔 فكّري مرة أخرى: هل هذه الرسالة مناسبة للدردشة؟';fb.className='on';
+  }
+}
+function end(){$('#pg').style.width='100%';$('#fs').textContent='⭐ نتيجتك: '+score+' من 10';$('#end').classList.remove('hide');sWin();confetti()}
+$('#go').onclick=()=>{ac();$('#start').classList.add('hide');tone(660,0,.1);tone(880,.1,.15);start()};
+$('#again').onclick=()=>{$('#end').classList.add('hide');start()};
+</script>
+</body>
+</html>
